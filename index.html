@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSphere — Modern E-Commerce</title>
+  <meta name="description" content="ShopSphere — Discover premium products. Shop smarter, live better.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <!-- SweetAlert2 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <i class="fas fa-shopping-bag"></i>
+        <span>Shop<span class="logo-accent">Sphere</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#featured" class="nav-link">Products</a></li>
+        <li><a href="#categories" class="nav-link">Categories</a></li>
+        <li><a href="#offers" class="nav-link">Offers</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Search">
+          <i class="fas fa-search"></i>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn" id="profileBtn" aria-label="Profile">
+          <i class="fas fa-user"></i>
+        </button>
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <div class="search-input-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
+          <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+    </div>
+    <div class="container hero-container">
+      <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+        <span class="hero-badge">
+          <i class="fas fa-bolt"></i> Up to 50% OFF This Season
+        </span>
+        <p class="hero-subtitle">Discover Premium Products</p>
+        <h1 class="hero-title">
+          Shop Smarter.<br>
+          <span class="gradient-text">Live Better.</span>
+        </h1>
+        <p class="hero-desc">Explore thousands of curated products with fast delivery, secure payments, and unbeatable prices.</p>
+        <div class="hero-actions">
+          <a href="#featured" class="btn btn-primary ripple-btn">
+            <i class="fas fa-shopping-bag"></i> Shop Now
+          </a>
+          <a href="#categories" class="btn btn-outline">
+            <i class="fas fa-th-large"></i> Browse Categories
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>10K+</strong>
+            <span>Products</span>
+          </div>
+          <div class="stat">
+            <strong>50K+</strong>
+            <span>Happy Customers</span>
+          </div>
+          <div class="stat">
+            <strong>4.9★</strong>
+            <span>Rating</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" data-aos="fade-left" data-aos-duration="1000">
+        <div class="hero-image-main floating">
+          <img src="https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=600&h=600&fit=crop" alt="Premium Products">
+        </div>
+        <div class="hero-float-card float-card-1">
+          <i class="fas fa-truck"></i>
+          <div>
+            <strong>Free Delivery</strong>
+            <span>On orders $50+</span>
+          </div>
+        </div>
+        <div class="hero-float-card float-card-2">
+          <i class="fas fa-shield-alt"></i>
+          <div>
+            <strong>Secure</strong>
+            <span>100% Protected</span>
+          </div>
+        </div>
+        <div class="discount-badge">
+          <span class="discount-percent">50%</span>
+          <span class="discount-label">OFF</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATEGORIES ==================== -->
+  <section class="section categories" id="categories">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Browse</span>
+        <h2 class="section-title">Shop by <span class="gradient-text">Category</span></h2>
+        <p class="section-desc">Find exactly what you're looking for across our curated collections.</p>
+      </div>
+      <div class="categories-grid">
+        <div class="category-card" data-aos="fade-up" data-aos-delay="100" data-category="Electronics">
+          <div class="category-icon"><i class="fas fa-laptop"></i></div>
+          <h3>Electronics</h3>
+          <span>240+ items</span>
+        </div>
+        <div class="category-card" data-aos="fade-up" data-aos-delay="150" data-category="Mobiles">
+          <div class="category-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Mobiles</h3>
+          <span>180+ items</span>
+        </div>
+        <div class="category-card" data-aos="fade-up" data-aos-delay="200" data-category="Fashion">
+          <div class="category-icon"><i class="fas fa-tshirt"></i></div>
+          <h3>Fashion</h3>
+          <span>520+ items</span>
+        </div>
+        <div class="category-card" data-aos="fade-up" data-aos-delay="250" data-category="Headphones">
+          <div class="category-icon"><i class="fas fa-headphones"></i></div>
+          <h3>Headphones</h3>
+          <span>95+ items</span>
+        </div>
+        <div class="category-card" data-aos="fade-up" data-aos-delay="300" data-category="Watches">
+          <div class="category-icon"><i class="fas fa-clock"></i></div>
+          <h3>Watches</h3>
+          <span>130+ items</span>
+        </div>
+        <div class="category-card" data-aos="fade-up" data-aos-delay="350" data-category="Accessories">
+          <div class="category-icon"><i class="fas fa-gem"></i></div>
+          <h3>Accessories</h3>
+          <span>310+ items</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED PRODUCTS ==================== -->
+  <section class="section featured" id="featured">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Handpicked</span>
+        <h2 class="section-title">Featured <span class="gradient-text">Products</span></h2>
+        <p class="section-desc">Top-rated products loved by our community.</p>
+      </div>
+      <div class="products-grid" id="featuredProducts">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POPULAR PRODUCTS ==================== -->
+  <section class="section popular" id="popular">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Trending</span>
+        <h2 class="section-title">Popular <span class="gradient-text">Products</span></h2>
+        <p class="section-desc">Swipe through our most sought-after items.</p>
+      </div>
+      <div class="swiper popular-swiper" data-aos="fade-up" data-aos-delay="200">
+        <div class="swiper-wrapper" id="popularProducts">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SPECIAL OFFERS ==================== -->
+  <section class="section offers" id="offers">
+    <div class="container">
+      <div class="offer-banner" data-aos="zoom-in">
+        <div class="offer-content">
+          <span class="offer-tag"><i class="fas fa-fire"></i> Limited Time</span>
+          <h2>Summer Sale</h2>
+          <p class="offer-discount">Up to <span>50% OFF</span> on selected items</p>
+          <div class="countdown" id="countdown">
+            <div class="countdown-item">
+              <span class="countdown-value" id="days">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="hours">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="minutes">00</span>
+              <span class="countdown-label">Mins</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="seconds">00</span>
+              <span class="countdown-label">Secs</span>
+            </div>
+          </div>
+          <a href="#featured" class="btn btn-white ripple-btn">Grab Deals Now</a>
+        </div>
+        <div class="offer-visual">
+          <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=500&h=400&fit=crop" alt="Summer Sale">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WHY CHOOSE US ==================== -->
+  <section class="section why-us" id="why-us">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Benefits</span>
+        <h2 class="section-title">Why Choose <span class="gradient-text">Us</span></h2>
+        <p class="section-desc">We're committed to delivering the best shopping experience.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon"><i class="fas fa-truck"></i></div>
+          <h3>Free Delivery</h3>
+          <p>Free shipping on all orders over $50. Fast and reliable delivery to your doorstep.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon"><i class="fas fa-lock"></i></div>
+          <h3>Secure Payment</h3>
+          <p>256-bit SSL encryption ensures your payment information is always protected.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+          <h3>Fast Shipping</h3>
+          <p>Express delivery available. Most orders arrive within 2-3 business days.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="feature-icon"><i class="fas fa-headset"></i></div>
+          <h3>24/7 Support</h3>
+          <p>Our dedicated support team is available around the clock to help you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Reviews</span>
+        <h2 class="section-title">What Our <span class="gradient-text">Customers</span> Say</h2>
+        <p class="section-desc">Real feedback from real shoppers.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="stars">★★★★★</div>
+          <p>"Amazing products and delivery. The quality exceeded my expectations and shipping was incredibly fast!"</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="Sarah">
+            <div>
+              <strong>Sarah Johnson</strong>
+              <span>Verified Buyer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="stars">★★★★★</div>
+          <p>"Best online shopping experience I've had. Great prices, beautiful packaging, and excellent customer service."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="Michael">
+            <div>
+              <strong>Michael Chen</strong>
+              <span>Verified Buyer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="stars">★★★★★</div>
+          <p>"I love the variety of products available. Found everything I needed in one place. Highly recommend ShopSphere!"</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" alt="Emily">
+            <div>
+              <strong>Emily Davis</strong>
+              <span>Verified Buyer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWSLETTER ==================== -->
+  <section class="section newsletter" id="newsletter">
+    <div class="container">
+      <div class="newsletter-box" data-aos="fade-up">
+        <div class="newsletter-content">
+          <h2>Stay in the Loop</h2>
+          <p>Subscribe to our newsletter for exclusive deals, new arrivals, and insider tips.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="newsletterEmail" placeholder="Enter Email" required>
+          </div>
+          <button type="submit" class="btn btn-primary ripple-btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROFILE ==================== -->
+  <section class="section profile-section" id="profile">
+    <div class="container">
+      <div class="profile-card" data-aos="fade-up">
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&h=120&fit=crop" alt="Profile" id="profileImage">
+            <button class="avatar-edit" aria-label="Edit avatar"><i class="fas fa-camera"></i></button>
+          </div>
+          <div class="profile-info">
+            <h2 id="profileName">Guest User</h2>
+            <p id="profileEmail">guest@shopsphere.com</p>
+            <button class="btn btn-outline btn-sm" id="editProfileBtn">
+              <i class="fas fa-edit"></i> Edit Profile
+            </button>
+          </div>
+        </div>
+        <div class="profile-tabs">
+          <button class="profile-tab active" data-tab="wishlist">
+            <i class="fas fa-heart"></i> Wishlist <span class="tab-count" id="wishlistCount">0</span>
+          </button>
+          <button class="profile-tab" data-tab="orders">
+            <i class="fas fa-box"></i> Orders
+          </button>
+        </div>
+        <div class="profile-tab-content active" id="wishlistTab">
+          <div class="wishlist-grid" id="wishlistGrid">
+            <p class="empty-state">Your wishlist is empty. Start adding products you love!</p>
+          </div>
+        </div>
+        <div class="profile-tab-content" id="ordersTab">
+          <div class="orders-list">
+            <div class="order-item">
+              <div class="order-icon"><i class="fas fa-box"></i></div>
+              <div class="order-details">
+                <strong>Order #SS-2024-1847</strong>
+                <span>3 items · Delivered</span>
+              </div>
+              <span class="order-price">$429.97</span>
+            </div>
+            <div class="order-item">
+              <div class="order-icon"><i class="fas fa-box"></i></div>
+              <div class="order-details">
+                <strong>Order #SS-2024-1523</strong>
+                <span>1 item · Shipped</span>
+              </div>
+              <span class="order-price">$199.99</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Get in Touch</span>
+        <h2 class="section-title">Contact <span class="gradient-text">Us</span></h2>
+        <p class="section-desc">We'd love to hear from you. Reach out anytime.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info" data-aos="fade-right">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Address</h4>
+              <p>123 Commerce Street, Tech Park<br>San Francisco, CA 94102</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <p>+1 (555) 123-4567</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p>hello@shopsphere.com</p>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <form class="contact-form glass-card" data-aos="fade-left" id="contactForm">
+          <div class="form-group">
+            <label for="contactName">Name</label>
+            <input type="text" id="contactName" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" rows="4" placeholder="Your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary ripple-btn w-full">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="logo footer-logo">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Shop<span class="logo-accent">Sphere</span></span>
+          </a>
+          <p>Your one-stop destination for premium products. Shop smarter, live better with ShopSphere.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#featured">Products</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Theme</h4>
+          <div class="theme-switcher">
+            <button class="color-btn active" data-color="blue" title="Blue" style="--btn-color: #6366F1"></button>
+            <button class="color-btn" data-color="purple" title="Purple" style="--btn-color: #8B5CF6"></button>
+            <button class="color-btn" data-color="green" title="Green" style="--btn-color: #10B981"></button>
+            <button class="color-btn" data-color="pink" title="Pink" style="--btn-color: #EC4899"></button>
+            <button class="color-btn" data-color="orange" title="Orange" style="--btn-color: #F97316"></button>
+          </div>
+          <div class="footer-theme-toggle">
+            <button class="mode-btn active" data-mode="dark">
+              <i class="fas fa-moon"></i> Dark
+            </button>
+            <button class="mode-btn" data-mode="light">
+              <i class="fas fa-sun"></i> Light
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ShopSphere. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CART SIDEBAR ==================== -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+      <button class="close-btn" id="closeCart" aria-label="Close cart">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-state">Your cart is empty</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="btn btn-primary ripple-btn w-full" id="checkoutBtn">
+        <i class="fas fa-credit-card"></i> Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== LOGIN MODAL ==================== -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content glass-card">
+      <button class="close-btn modal-close" id="closeLoginModal" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="modal-header">
+        <i class="fas fa-user-circle"></i>
+        <h2>Welcome Back</h2>
+        <p>Sign in to your ShopSphere account</p>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="loginEmail" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary ripple-btn w-full">Login</button>
+      </form>
+      <div class="modal-divider"><span>or</span></div>
+      <button class="btn btn-google w-full" id="googleLogin">
+        <i class="fab fa-google"></i> Continue with Google
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="script.js"></script>
+</body>
+</html>
